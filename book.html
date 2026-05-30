@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book an Appointment | Chic Nails by Miss Kyla</title>
+    <style>
+        /* --- Global Reset & Typography --- */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Poppins:wght@300;400;500&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff5f6;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            letter-spacing: 2px;
+            color: #2c2c2c;
+        }
+
+        .logo span {
+            display: block;
+            font-size: 10px;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            letter-spacing: 1px;
+            color: #e2879f;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #555;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .btn-book {
+            display: inline-block;
+            padding: 10px 24px;
+            border: 1px solid #e2879f;
+            background: #e2879f;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        /* --- Booking Form Container --- */
+        .container {
+            padding: 40px 8%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .booking-container {
+            max-width: 650px;
+            margin: 20px auto 60px auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(226, 135, 159, 0.08);
+            position: relative;
+        }
+
+        .booking-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .booking-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 28px;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .booking-header p {
+            font-size: 14px;
+            color: #777;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: #444;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        input[type="email"] {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid #f3cbd6;
+            border-radius: 6px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            color: #333;
+            background-color: #fffbfb;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #e2879f;
+            background-color: #ffffff;
+            box-shadow: 0 0 8px rgba(226, 135, 159, 0.2);
+        }
+
+        /* --- Radio Option Section --- */
+        .radio-section-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+            margin: 25px 0 15px 0;
+            padding-top: 15px;
+            border-top: 1px dashed #f3cbd6;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            font-size: 13.5px;
+            color: #555;
+        }
+
+        .radio-option input[type="radio"] {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid #f3cbd6;
+            border-radius: 50%;
+            outline: none;
+            position: relative;
+            display: grid;
+            place-content: center;
+            background: #fff;
+            cursor: pointer;
+        }
+
+        .radio-option input[type="radio"]:checked {
+            border-color: #e2879f;
+        }
+
+        .radio-option input[type="radio"]::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            transform: scale(0);
+            transition: 0.2s transform ease-in-out;
+            background-color: #e2879f;
+        }
+
+        .radio-option input[type="radio"]:checked::before {
+            transform: scale(1);
+        }
+
+        /* --- Form Actions --- */
+        .btn-submit {
+            width: 100%;
+            background: #db8196; /* Dusty rose color matching your design button */
+            color: #ffffff;
+            border: none;
+            padding: 14px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: #c26b7f;
+        }
+
+        .btn-back-bottom {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            color: #888;
+            font-size: 13px;
+            font-weight: 500;
+            margin-top: 20px;
+            transition: color 0.3s;
+        }
+
+        .btn-back-bottom:hover {
+            color: #e2879f;
+        }
+
+        /* --- Thank You Success Screen --- */
+        .success-message-box {
+            display: none; /* Hidden by default */
+            text-align: center;
+            padding: 40px 10px;
+        }
+
+        .success-message-box h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            color: #db8196;
+            margin-bottom: 12px;
+        }
+
+        .success-message-box p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #ffffff;
+            text-align: center;
+            padding: 30px;
+            font-size: 12px;
+            color: #999;
+            margin-top: 40px;
+            border-top: 1px solid #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>Nails 💅</h1>
+            <span>BY MISS KYLA</span>
+        </div>
+    </header>
+
+    <main class="container">
+    <div class="booking-container">
+
+        <div id="formSection">
+            <div class="booking-header">
+                <h2>Nail Extension Appointment Form</h2>
+                <p>Please fill out the form below to secure your treatment session.</p>
+            </div>
+
+            <form id="appointmentForm" onsubmit="handleReservationForm(event)">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="first-name">Name</label>
+                        <input type="text" id="first-name" placeholder="First" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="last-name" style="visibility: hidden;">Last Name</label>
+                        <input type="text" id="last-name" placeholder="Last" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone number</label>
+                    <input type="tel" id="phone" placeholder="###-###-####" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" placeholder="example@gmail.com" required>
+                </div>
+
+                <h3 class="radio-section-title">What do you need?</h3>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="removal_type" value="Soak Off Gel Removal" checked>
+                        <span>Soak Off Gel Removal</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="removal_type" value="Extension Removal">
+                        <span>Luxury Pedicure</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="removal_type" value="Hard Gel Overlay">
+                        <span>Hard Gel Overlay</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="removal_type" value="Acrylic Overlay/Extension Removal">
+                        <span>Soft Gel Extensions</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-submit">Confirm Reservation</button>
+                <a href="index.html" class="btn-back-bottom">&larr; Return to Home Page</a>
+            </form>
+        </div>
+
+        <div id="successSection" class="success-message-box">
+            <h3>Thank you for reserving an appointment.</h3>
+            <p>Your mail application has been prompted to send your selection info. We look forward to seeing you!</p>
+            <a href="index.html" class="btn-book" style="text-transform: none;">Return to Homepage</a>
+        </div>
+
+    </div>
+    </main>
+
+    <footer>
+        &copy; 2026 Nails By Miss Kyla. All Rights Reserved.
+    </footer>
+
+
+
+
+
+
+</body>
+</html>
